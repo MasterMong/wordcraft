@@ -8,5 +8,5 @@ lines retain natural spacing. Ordinary Justify retains its existing spacing and 
 behavior. Drawing, caret, selection and PDF use the same geometry. The caps and the automatic
 command and dialog choices have not been compared with Word.
 
-This branch retains the base wrapping algorithm. Dictionary segmentation and safe emergency
-wrapping are reviewed independently in PR #1713. No ICU dependency is added here.
+Here it is combined with the Thai dictionary line breaking (docs/thai-segmentation.md), and
+Home › Paragraph has a Thai Distributed button.
