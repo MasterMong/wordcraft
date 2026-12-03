@@ -153,6 +153,7 @@ static WORDCRAFT_ICONS_TABLE: &[(&str, &[u8])] = &[
     ("interfaceTheme", include_bytes!("../icons/interfaceTheme.svg")),
     ("italic", include_bytes!("../icons/italic.svg")),
     ("justify", include_bytes!("../icons/justify.svg")),
+    ("thaiDistribute", include_bytes!("../icons/thaiDistribute.svg")),
     ("labels", include_bytes!("../icons/labels.svg")),
     ("language", include_bytes!("../icons/language.svg")),
     ("wordcraft.lasso", include_bytes!("../icons/lasso.svg")),
