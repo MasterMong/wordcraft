@@ -324,10 +324,14 @@ fn read_document(s: &Session, path: &str, v: &Value) -> Result<(Document, bool),
         crate::io::open_path_in(std::path::Path::new(path), password, &s.region()).map_err(CmdError::Failed)?
     };
     let ext = std::path::Path::new(path).extension().and_then(std::ffi::OsStr::to_str).unwrap_or("").to_ascii_lowercase();
-    if let Some(lang) = s.prefs.default_language.as_ref().or(s.editing_lang.as_ref())
-        && matches!(ext.as_str(), "txt" | "text" | "md" | "markdown")
-    {
-        Arc::make_mut(&mut doc.styles).default_chr.lang = Some(lang.clone());
+    if matches!(ext.as_str(), "txt" | "text" | "md" | "markdown") {
+        if let Some(lang) = s.prefs.default_language.as_ref().or(s.editing_lang.as_ref()) {
+            Arc::make_mut(&mut doc.styles).default_chr.lang = Some(lang.clone());
+        }
+        // Nor fonts: they get a new document's.
+        if s.thai_defaults {
+            doc.apply_thai_defaults();
+        }
     }
     Ok((doc, encrypted))
 }

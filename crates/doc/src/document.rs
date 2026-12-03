@@ -90,6 +90,14 @@ impl Document {
         d
     }
 
+    /// A new document in the Thai fonts ([`StyleSheet::apply_thai_defaults`]), the theme's
+    /// heading and body fonts too.
+    pub fn apply_thai_defaults(&mut self) {
+        Arc::make_mut(&mut self.styles).apply_thai_defaults();
+        self.settings.major_font = crate::styles::THAI_FONT.into();
+        self.settings.minor_font = crate::styles::THAI_FONT.into();
+    }
+
     fn fix_cell_blocks(bl: &mut Blocks) {
         if bl.is_empty() || matches!(bl.last().map(|b| &**b), Some(Block::Table(_))) {
             bl.push(para_block(Paragraph::new()));

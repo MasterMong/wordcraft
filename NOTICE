@@ -219,3 +219,23 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+Thai new-document fonts
+-----------------------
+The Thai new-document fonts (crates/doc/src/styles.rs, apply_thai_defaults) are adapted from
+KhianKrub, a fork of WordCraft, sources/khiankrub in
+https://github.com/chanonss/kruboffice-desktop at commit 76ddff86 (MIT OR Apache-2.0).
+No font files are included: TH Sarabun New is used when installed, else a substitute.
+
+TH Sarabun New, the font those new documents name, is not part of WordCraft: it is neither in
+this repository nor in its builds. Its own notice, from the font file (version 1.35, 2011):
+Copyright (c) 2010-2011 by Software Industry Promotion Agency (Public Organization) (SIPA).
+All rights reserved. Created by Suppakit Chalermlarp. TH Sarabun New is a trademark of
+Mr. Suppakit Chalermlarp, PSK. Design LTD. Licence: GNU General Public License, version 2 or
+(at your option) any later version, with this exception: "As a special exception, if you create
+a document which uses this font, and embed this font or unaltered portions of this font into
+the document, this font does not by itself cause the resulting document to be covered by the
+GNU General Public License. This exception does not however invalidate any other reasons why
+the document might be covered by the GNU General Public License. If you modify this font, you
+may extend this exception to your version of the font, but you are not obligated to do so. If
+you do not wish to do so, delete this exception statement from your version."

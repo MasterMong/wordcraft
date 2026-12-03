@@ -501,6 +501,24 @@ pub const HEADING_BLUE: Rgb = Rgb(0x0F, 0x47, 0x61);
 /// Default body/heading fonts (theme minor/major). Substituted by layout when not installed.
 pub const BODY_FONT: &str = "Aptos";
 pub const HEADING_FONT: &str = "Aptos Display";
+/// The font Thai documents are usually set in, for Thai and English text alike
+/// ([`StyleSheet::apply_thai_defaults`]). Not bundled: layout substitutes when it isn't installed.
+pub const THAI_FONT: &str = "TH Sarabun New";
+
+/// A built-in style size in the Thai set: TH Sarabun New at 16 pt reads like 12 pt Latin text,
+/// so each size steps up the way Thai documents set them (12 → 16, 14 → 18, 20 → 24 …).
+fn thai_size(pt: f32) -> f32 {
+    match pt {
+        x if x <= 9.0 => 12.0,
+        x if x <= 10.0 => 14.0,
+        x if x <= 11.0 => 15.0,
+        x if x <= 12.0 => 16.0,
+        x if x <= 14.0 => 18.0,
+        x if x <= 16.0 => 20.0,
+        x if x <= 20.0 => 24.0,
+        x => (x * 4.0 / 3.0).round(),
+    }
+}
 
 fn chr() -> CharProps {
     CharProps::default()
@@ -520,6 +538,30 @@ impl StyleSheet {
             default_para_present: true,
             styles: Vec::new(),
             latent_styles: None,
+        }
+    }
+
+    /// TH Sarabun New for Thai and English text, 16 pt body text, and every built-in style's size
+    /// stepped up to match. For a new document's style set: fonts a style chose for itself stay.
+    /// Adapted from KhianKrub (see NOTICE).
+    pub fn apply_thai_defaults(&mut self) {
+        // Once only: the sizes would step up again.
+        if self.default_chr.font.as_deref() == Some(THAI_FONT) {
+            return;
+        }
+        let thai = |c: &mut CharProps| {
+            if c.font.as_deref().is_some_and(|f| f == BODY_FONT || f == HEADING_FONT) {
+                c.font = Some(THAI_FONT.into());
+                c.font_cs = Some(THAI_FONT.into());
+            }
+            if let Some(pt) = c.size {
+                c.size = Some(thai_size(pt));
+                c.size_cs = Some(thai_size(pt));
+            }
+        };
+        thai(&mut self.default_chr);
+        for st in &mut self.styles {
+            thai(&mut st.chr);
         }
     }
 
