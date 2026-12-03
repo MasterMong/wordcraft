@@ -50,6 +50,7 @@ fn describe(app: &WordApp, id: &str) -> Option<String> {
         "para.alignCenter" => Some((Align::Center, tl!("Center"))),
         "para.alignRight" => Some((Align::Right, tl!("Align Right"))),
         "para.justify" => Some((Align::Justify, tl!("Justify"))),
+        "para.thaiDistribute" => Some((Align::ThaiDistribute, tl!("Thai Distributed"))),
         _ => None,
     };
     if let Some((want, name)) = alignment {

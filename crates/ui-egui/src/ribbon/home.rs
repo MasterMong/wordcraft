@@ -382,6 +382,7 @@ pub(super) fn home(row: &mut RibbonRow<'_>, app: &mut WordApp) {
                         ("alignCenter", "Center", "para.alignCenter", align == Align::Center),
                         ("alignRight", "Align Right", "para.alignRight", align == Align::Right),
                         ("justify", "Justify", "para.justify", align == Align::Justify),
+                        ("thaiDistribute", "Thai Distributed", "para.thaiDistribute", align == Align::ThaiDistribute),
                         ("textLtr", "Left-to-Right Text Direction", "para.ltr", !rtl),
                         ("textRtl", "Right-to-Left Text Direction", "para.rtl", rtl),
                     ] {
