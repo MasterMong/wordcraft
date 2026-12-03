@@ -280,6 +280,7 @@ impl Session {
             findings: _,
             ribbon: _,
             editing_lang: _,
+            thai_defaults: _,
             math_left: _,
             math_latex: _,
             math_normal_text: _,

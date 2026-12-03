@@ -228,6 +228,10 @@ pub struct Session {
     /// `None` is WordCraft's default, US English. The front end sets it from the interface
     /// language with [`Session::set_editing_language`] (a Polish interface writes Polish).
     pub editing_lang: Option<String>,
+    /// New blank documents (and opened plain text and Markdown) use TH Sarabun New 16 pt
+    /// ([`wordcraft_doc::Document::apply_thai_defaults`]). The desktop app turns it on with
+    /// [`Session::set_thai_defaults`]; headless sessions and the web keep Aptos 12 pt.
+    pub thai_defaults: bool,
     /// Editing inside an equation: which one and the caret in it.
     pub math: Option<MathEdit>,
     /// The running command left the equation being edited before it ran (see [`Session::run`]),

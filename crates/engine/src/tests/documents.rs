@@ -408,3 +408,42 @@ fn a_window_view_put_back_follows_the_spelling_setting() {
     s.put_view(held);
     assert!(s.view.proofing);
 }
+
+/// With the Thai defaults on (the desktop app), the blank document a session starts with and
+/// every new one are in TH Sarabun New 16 pt for Thai and English text; the start one stays
+/// untouched, and a saved and reopened file keeps the fonts. A session without them keeps Aptos.
+#[test]
+fn thai_defaults_set_the_font_of_new_documents() {
+    let font = |s: &Session| {
+        let r = s.doc.styles.resolve_char(None, &Default::default());
+        (r.font, r.font_cs, r.size, r.size_cs)
+    };
+    let thai = ("TH Sarabun New".to_string(), "TH Sarabun New".to_string(), 16.0, 16.0);
+
+    let mut s = s();
+    let plain = font(&s);
+    assert_ne!(plain.0, thai.0);
+    s.set_thai_defaults(true);
+    assert_eq!(font(&s), thai);
+    assert!(s.is_untouched_blank() && !s.dirty);
+    run(&mut s, "text.insert", json!({"text": "สวัสดี hello"}));
+    run(&mut s, "file.new", json!({}));
+    assert_eq!(font(&s), thai);
+    let heading = s.doc.styles.get("Heading1").unwrap();
+    assert_eq!(heading.chr.font.as_deref(), Some("TH Sarabun New"));
+    assert!(heading.chr.size.unwrap() > 16.0, "headings stay larger than body text");
+
+    let reopened = wordcraft_docx::read(&wordcraft_docx::write(&s.doc).unwrap()).unwrap();
+    let r = reopened.styles.resolve_char(None, &Default::default());
+    assert_eq!((r.font, r.font_cs, r.size, r.size_cs), thai);
+}
+
+/// Turning the Thai defaults on leaves a document that already has text as it is.
+#[test]
+fn thai_defaults_do_not_restyle_a_used_document() {
+    let mut s = s();
+    run(&mut s, "text.insert", json!({"text": "Alpha"}));
+    let before = s.doc.styles.default_chr.clone();
+    s.set_thai_defaults(true);
+    assert_eq!(s.doc.styles.default_chr, before);
+}

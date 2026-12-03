@@ -8,7 +8,8 @@
 //! `{"steps": n}` to run extra frames, or `{"wait": ms}` to keep running frames for a while (for
 //! background work such as a Zotero session). The window is 1440×900 pt at 2× and opens the sample
 //! document unless the first line is `{"empty": true}`; `{"empty": true, "startScreen": true}`
-//! starts the way the desktop app does with nothing to open (File › Home, #766). A line
+//! starts the way the desktop app does with nothing to open (File › Home, #766);
+//! `{"thaiDefaults": true}` gives its blank documents the desktop app's TH Sarabun New 16 pt. A line
 //! `{"width": w}`, `{"height": h}` or `{"ppp": s}` sets the window size in points or its pixels
 //! per point (e.g. 1.45 for a 145 % desktop, to see text as it is drawn there).
 //! `{"demoPacks": true}` lists a few sample Language packs (installs only record themselves), and
@@ -53,7 +54,12 @@ fn main() {
         }
         None => {}
     }
-    let mut app = WordApp::new(Session::new(doc), Services::default()).with_control(ControlChannel::new(rx));
+    let mut session = Session::new(doc);
+    // `{"thaiDefaults": true}`: new blank documents in the Thai fonts, as the desktop app makes them.
+    if lines.iter().any(|l| l.get("thaiDefaults") == Some(&serde_json::Value::Bool(true))) {
+        session.set_thai_defaults(true);
+    }
+    let mut app = WordApp::new(session, Services::default()).with_control(ControlChannel::new(rx));
     if lines.first().is_some_and(|l| l.get("startScreen").is_some()) {
         app.start_screen();
     }

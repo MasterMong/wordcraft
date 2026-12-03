@@ -149,6 +149,7 @@ impl Session {
         copy.last_highlight = self.last_highlight;
         copy.system_region = self.system_region.clone();
         copy.editing_lang = self.editing_lang.clone();
+        copy.thai_defaults = self.thai_defaults;
         // The copy shares the paragraph layouts, so only what the command changed is laid out.
         std::mem::swap(&mut copy.cache, &mut self.cache);
         let layout = copy.run(id, params).is_ok().then(|| {
@@ -249,6 +250,23 @@ impl Session {
     pub fn relayout(&mut self) {
         self.layout = Default::default();
         self.cache.clear();
+    }
+
+    /// Give new blank documents the Thai fonts ([`Session::thai_defaults`]). As with
+    /// [`Session::set_editing_language`], the untouched blank document a session starts with
+    /// switches too, with no undo step.
+    pub fn set_thai_defaults(&mut self, on: bool) {
+        if self.thai_defaults == on {
+            return;
+        }
+        self.thai_defaults = on;
+        if on && self.is_untouched_blank() {
+            self.doc.apply_thai_defaults();
+            self.rev = self.rev.wrapping_add(1);
+            // Not an edit: the document is as untouched as it was.
+            self.made_rev = self.rev;
+            self.relayout();
+        }
     }
 
     /// Set the language new documents are written in ([`Session::editing_lang`]; `None` or a

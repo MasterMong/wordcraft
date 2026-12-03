@@ -168,6 +168,7 @@ impl Session {
             findings: None,
             ribbon: crate::RibbonLayout::default(),
             editing_lang: None,
+            thai_defaults: false,
             read_aloud: Default::default(),
             windows: Default::default(),
             password,
