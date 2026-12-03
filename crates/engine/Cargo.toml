@@ -68,4 +68,5 @@ wordcraft-doc = { workspace = true, features = ["test-support"] }
 wordcraft-formats = { workspace = true, features = ["test-support"] }
 encoding_rs = { workspace = true }
 craft-zip = { workspace = true }
+zip = { workspace = true }
 cfb = { workspace = true }

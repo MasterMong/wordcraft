@@ -37,9 +37,11 @@ fn assert_layout_linear(what: &str, n: usize, doc: impl Fn(usize) -> Document, o
     assert_linear_steps(what, n, doc, |d| drop(std::hint::black_box(lay(d, opts))));
 }
 
-/// A Thai paragraph with a long interior run of spaces followed by enough text to wrap.
+/// A Thai paragraph with a long interior run of spaces followed by enough text to wrap. The text
+/// that wraps is one unbreakable word, so the first line keeps room to stretch its spaces whatever
+/// Thai word breaking does.
 fn thai_justification_space_run(n: usize) -> Document {
-    let text = format!("ก{}ก {}", " ".repeat(n), "ก".repeat(800));
+    let text = format!("ก{}ก {}", " ".repeat(n), "x".repeat(800));
     let mut d = Document::from_text(&text);
     let at = Pos::body(0, 0);
     d.format_paragraphs(&at, &at, &|p| {

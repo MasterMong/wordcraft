@@ -9284,6 +9284,7 @@ dependencies = [
  "wordcraft-pdf",
  "wordcraft-render",
  "zeroize",
+ "zip 3.0.0",
 ]
 
 [[package]]
