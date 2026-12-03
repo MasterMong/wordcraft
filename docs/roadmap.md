@@ -115,4 +115,8 @@ languages, screen-reader access, ecosystem decisions (VBA, add-ins, cloud), an i
 
 Dictionary word opportunities and safe emergency boundaries are isolated from alignment. See [Thai segmentation](thai-segmentation.md).
 
+### Thai alignment — 2026-11-06
+
+Stored Thai Distributed and its capped spacing are isolated from dictionary wrapping. See [Thai alignment](thai-alignment.md).
+
 Validation is recorded in the pull request; no change to readiness estimates.
