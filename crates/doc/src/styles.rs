@@ -545,6 +545,10 @@ impl StyleSheet {
     /// stepped up to match. For a new document's style set: fonts a style chose for itself stay.
     /// Adapted from KhianKrub (see NOTICE).
     pub fn apply_thai_defaults(&mut self) {
+        // Once only: the sizes would step up again.
+        if self.default_chr.font.as_deref() == Some(THAI_FONT) {
+            return;
+        }
         let thai = |c: &mut CharProps| {
             if c.font.as_deref().is_some_and(|f| f == BODY_FONT || f == HEADING_FONT) {
                 c.font = Some(THAI_FONT.into());

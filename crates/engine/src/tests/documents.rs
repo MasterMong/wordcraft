@@ -447,3 +447,19 @@ fn thai_defaults_do_not_restyle_a_used_document() {
     s.set_thai_defaults(true);
     assert_eq!(s.doc.styles.default_chr, before);
 }
+
+/// An opened text or Markdown file gets the Thai sizes once, also an empty one, which is made
+/// from the new blank document that already has them.
+#[test]
+fn thai_defaults_apply_once_to_opened_text_files() {
+    for (name, data) in [("empty.txt", ""), ("empty.md", ""), ("full.txt", "aGVsbG8="), ("full.md", "aGVsbG8=")] {
+        let mut s = s();
+        s.set_thai_defaults(true);
+        let blank = s.doc.styles.clone();
+        run(&mut s, "file.open", json!({"path": name, "data": data}));
+        let r = s.doc.styles.resolve_char(None, &Default::default());
+        assert_eq!((r.font.as_str(), r.size, r.size_cs), ("TH Sarabun New", 16.0, 16.0), "{name}");
+        let size = |st: &wordcraft_doc::StyleSheet| st.get("Heading1").unwrap().chr.size;
+        assert_eq!(size(&s.doc.styles), size(&blank), "{name}");
+    }
+}
