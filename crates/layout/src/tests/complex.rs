@@ -66,6 +66,20 @@ fn myanmar_without_spaces_wraps_between_syllables() {
     assert!(pl.lines[0].c1 - pl.lines[0].c0 > 10);
 }
 
+/// Thai has no spaces between words: every wrapped line must still start at a dictionary word
+/// boundary. Adapted from KhianKrub's test of the same name (see NOTICE).
+#[test]
+fn thai_without_spaces_wraps_between_words() {
+    let text = "ภาษาไทยไม่มีการเว้นวรรคระหว่างคำดังนั้นการตัดคำและการขึ้นบรรทัดใหม่จึงเป็นเรื่องสำคัญสำหรับโปรแกรมประมวลผลคำ".repeat(6);
+    let words: Vec<usize> = icu_segmenter::LineSegmenter::new_dictionary(Default::default()).segment_str(&text).collect();
+    let l = lay(&Document::from_text(&text));
+    let pl = para_layout(&l, 0);
+    assert!(pl.lines.len() > 2, "the paragraph wraps");
+    for line in pl.lines.iter().skip(1) {
+        assert!(words.contains(&line.start), "a line starts inside a word at byte {}", line.start);
+    }
+}
+
 #[test]
 fn thai_issue_1548_breaks_at_expected_word_boundaries() {
     let text = "[A] การประชุมคณะกรรมการบริหารโครงการพัฒนาระบบสารสนเทศเพื่อการบริหารจัดการทรัพยากรบุคคลขององค์กรปกครองส่วนท้องถิ่นได้มีมติเห็นชอบให้ดำเนินการจัดซื้อจัดจ้างเครื่องคอมพิวเตอร์แม่ข่ายพร้อมอุปกรณ์จัดเก็บข้อมูลสำรองภายในปีงบประมาณพุทธศักราชสองพันห้าร้อยหกสิบเก้าเพื่อรองรับการขยายตัวของระบบงานและลดความเสี่ยงจากการสูญหายของข้อมูลสำคัญซึ่งอาจส่งผลกระทบต่อการให้บริการประชาชน";
